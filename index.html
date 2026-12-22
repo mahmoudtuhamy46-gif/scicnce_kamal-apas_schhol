@@ -421,6 +421,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.18);margin-top:24px;padding-
       <button data-nav="progress">تقدمي</button>
       <button data-nav="sources">المصادر</button>
       <a href="https://mahmoudtuhamy46-gif.github.io/scicnce_kamal-apas_schhol/space-game.html" target="_blank" rel="noopener">رحلة العلوم الفضائية ↗</a>
+      <a href="contact.html">تواصل معنا</a>
     </nav>
   </div>
 </header>
@@ -626,6 +627,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.18);margin-top:24px;padding-
         <button data-nav="progress">تقدمي</button>
         <button data-nav="sources">المصادر</button>
         <a href="https://mahmoudtuhamy46-gif.github.io/scicnce_kamal-apas_schhol/space-game.html" target="_blank" rel="noopener">رحلة العلوم الفضائية ↗</a>
+        <a href="contact.html">تواصل معنا</a>
       </nav>
     </div>
     <p class="fine">المحتوى وفق منهج العلوم للصف الأول الإعدادي – وزارة التربية والتعليم والتعليم الفني. تقدّمك يُحفظ على جهازك فقط، دون تسجيل دخول أو جمع أي بيانات شخصية.</p>
@@ -3220,5 +3222,23 @@ openLesson=function(id){
 };
 </script>
 
+
+<script>
+/* Deep links from the contact page: index.html#lessons, #quizzes, #teacher, #progress, #sources */
+(function(){
+  var map={home:"",lessons:"lessons",quizzes:"quizzes",teacher:"teacher",progress:"progress",sources:"sources"};
+  var h=(location.hash||"").replace(/^#/,"");
+  if(h && Object.prototype.hasOwnProperty.call(map,h) && h!=="home"){
+    try{ show(h); }catch(e){}
+  }
+  document.addEventListener("click",function(ev){
+    var t=ev.target && ev.target.closest ? ev.target.closest("[data-nav]") : null;
+    if(!t)return;
+    var v=t.getAttribute("data-nav");
+    if(!Object.prototype.hasOwnProperty.call(map,v))return;
+    try{ history.replaceState(null,"", v==="home" ? (location.pathname+location.search) : ("#"+v)); }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
